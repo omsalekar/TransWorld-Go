@@ -1,13 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Dashboard } from './component/dashboard/dashboard'
+import { Navbar } from './shared/components/navbar/navbar';
+import { Footer } from './shared/components/footer/footer';
 
 @Component({
-  imports: [ Dashboard ],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  imports: [RouterOutlet, Navbar, Footer],
   templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
-export class App {
-   
-}
+export class App {}
