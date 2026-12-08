@@ -1,1 +1,83 @@
-<p>destination-detail works!</p>
+<section class="page">
+  <a mat-button routerLink="/destinations"><mat-icon>arrow_back</mat-icon> All destinations</a>
+
+  @if (loading()) {
+    <div class="state-box"><mat-spinner diameter="40" /></div>
+  } @else if (notFound() || !destination()) {
+    <div class="state-box">
+      <mat-icon>travel_explore</mat-icon>
+      <p>We couldn't find this destination.</p>
+      <a mat-flat-button routerLink="/destinations">Browse destinations</a>
+    </div>
+  } @else {
+    @let d = destination()!;
+
+    <div class="hero">
+      <img [src]="d.image" [alt]="d.name" />
+      <div class="hero-text">
+        <span class="badge">{{ d.category }}</span>
+        <h1>{{ d.name }}</h1>
+        <p><mat-icon>place</mat-icon> {{ d.state }}</p>
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="info-main">
+        <h2>About {{ d.name }}</h2>
+        <p>{{ d.description }}</p>
+
+        <h2>Highlights</h2>
+        <mat-chip-set aria-label="Highlights">
+          @for (h of d.highlights; track h) {
+            <mat-chip>{{ h }}</mat-chip>
+          }
+        </mat-chip-set>
+      </div>
+
+      <aside class="info-side">
+        <div class="fact">
+          <mat-icon>wb_sunny</mat-icon>
+          <div>
+            <strong>Best time to visit</strong>
+            <span>{{ d.bestSeason }}</span>
+          </div>
+        </div>
+        <!-- Weather widget goes here in TRV-10 -->
+      </aside>
+    </div>
+
+    <h2>Gallery</h2>
+    <div class="gallery">
+      @for (img of gallery(); track img.src) {
+        <img [src]="img.src" [alt]="img.alt" loading="lazy" />
+      }
+    </div>
+
+    <h2>Trips that include {{ d.name }}</h2>
+    @if (packages().length === 0) {
+      <p class="muted">
+        No fixed packages yet. <a routerLink="/corporate">Ask us for a custom trip</a> and we'll plan
+        it for you.
+      </p>
+    } @else {
+      <div class="grid">
+        @for (p of packages(); track p.id) {
+          <mat-card class="card">
+            <img mat-card-image [src]="p.image" [alt]="p.title" loading="lazy" />
+            <mat-card-header>
+              <mat-card-title>{{ p.title }}</mat-card-title>
+              <mat-card-subtitle>{{ p.durationDays }} days · {{ p.tripType }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <p class="price">{{ p.price | currency: 'INR' : 'symbol' : '1.0-0' }} <small>per person</small></p>
+              <p class="muted">Stay, meals and travel included.</p>
+            </mat-card-content>
+            <mat-card-actions>
+              <a mat-flat-button [routerLink]="['/packages', p.id]">View trip</a>
+            </mat-card-actions>
+          </mat-card>
+        }
+      </div>
+    }
+  }
+</section>
