@@ -1,40 +1,5 @@
-
-<nav class="navbar">
-  <!-- Logo -->
-  <div class="logo">
-    <span class="logo-icon">R</span>
-    <span>RC<span class="logo-highlight">Commerce</span></span>
-  </div>
-
-  <!-- Search Bar -->
-  <div class="search-box">
-    <input type="text" placeholder="Search products..." />
-    <button class="search-btn">⌕</button>
-  </div>
-
-  <!-- Navigation Links -->
-  <div class="nav-links">
-    <a href="#">Home</a>
-    <a href="#">Shop</a>
-    <a href="#">Categories</a>
-    <a href="#">About</a>
-    <a href="#">Contact</a>
-  </div>
-
-  <!-- Navbar Actions -->
-  <div class="nav-actions">
-    <a href="#" class="action-link">
-      ♡ <span>Wishlist</span>
-    </a>
-
-    <a href="#" class="action-link cart">
-      🛒 <span>Cart</span>
-      <span class="cart-count">2</span>
-    </a>
-
-    <button class="login-btn">Login</button>
-  </div>
-</nav>
-
-
-<app-dashboard> </app-dashboard>
+<app-navbar />
+<main class="content">
+  <router-outlet />
+</main>
+<app-footer />
