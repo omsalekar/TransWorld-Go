@@ -1,0 +1,172 @@
+{
+  "packages": [
+    {
+      "id": 1,
+      "title": "Magical Maldives Escape",
+      "destination": "Maldives",
+      "countryCode": "MV",
+      "price": 85000,
+      "durationDays": 5,
+      "rating": 4.8,
+      "featured": true,
+      "image": "https://picsum.photos/seed/maldives/800/500",
+      "description": "Relax in overwater villas with clear blue water and white sand beaches.",
+      "inclusions": ["Flights", "Resort stay", "Breakfast", "Airport transfers"],
+      "exclusions": ["Lunch and dinner", "Personal expenses"],
+      "itinerary": [
+        { "day": 1, "title": "Arrival", "details": "Airport pickup and resort check-in." },
+        { "day": 2, "title": "Island Hopping", "details": "Visit nearby local islands." },
+        { "day": 3, "title": "Water Activities", "details": "Snorkeling and a sunset cruise." },
+        { "day": 4, "title": "Free Day", "details": "Spa and beach time." },
+        { "day": 5, "title": "Departure", "details": "Check-out and airport drop." }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Dubai City Highlights",
+      "destination": "Dubai",
+      "countryCode": "AE",
+      "price": 62000,
+      "durationDays": 4,
+      "rating": 4.6,
+      "featured": true,
+      "image": "https://picsum.photos/seed/dubai/800/500",
+      "description": "Skyscrapers, desert safari and shopping in one short trip.",
+      "inclusions": ["Hotel", "Breakfast", "Desert safari", "City tour"],
+      "exclusions": ["Flights", "Visa"],
+      "itinerary": [
+        { "day": 1, "title": "Arrival", "details": "Hotel check-in and Dubai Marina walk." },
+        { "day": 2, "title": "City Tour", "details": "Burj Khalifa and Dubai Mall." },
+        { "day": 3, "title": "Desert Safari", "details": "Dune bashing and BBQ dinner." },
+        { "day": 4, "title": "Departure", "details": "Free morning, then airport drop." }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Bali Culture and Beaches",
+      "destination": "Bali",
+      "countryCode": "ID",
+      "price": 72000,
+      "durationDays": 6,
+      "rating": 4.7,
+      "featured": true,
+      "image": "https://picsum.photos/seed/bali/800/500",
+      "description": "Temples, rice terraces and beaches on the Island of Gods.",
+      "inclusions": ["Hotel", "Breakfast", "Private car", "Temple tours"],
+      "exclusions": ["Flights", "Lunch and dinner"],
+      "itinerary": [
+        { "day": 1, "title": "Arrival", "details": "Check-in at Seminyak." },
+        { "day": 2, "title": "Ubud", "details": "Rice terraces and monkey forest." },
+        { "day": 3, "title": "Temples", "details": "Tanah Lot and Uluwatu temple." },
+        { "day": 4, "title": "Nusa Penida", "details": "Day trip by boat." },
+        { "day": 5, "title": "Free Day", "details": "Beach and shopping." },
+        { "day": 6, "title": "Departure", "details": "Airport drop." }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Switzerland Alpine Tour",
+      "destination": "Switzerland",
+      "countryCode": "CH",
+      "price": 165000,
+      "durationDays": 7,
+      "rating": 4.9,
+      "featured": false,
+      "image": "https://picsum.photos/seed/switzerland/800/500",
+      "description": "Snow mountains, scenic trains and lakes across Switzerland.",
+      "inclusions": ["Hotel", "Breakfast", "Swiss Travel Pass", "Jungfraujoch trip"],
+      "exclusions": ["Flights", "Visa", "Lunch and dinner"],
+      "itinerary": [
+        { "day": 1, "title": "Arrival in Zurich", "details": "Check-in and lake walk." },
+        { "day": 2, "title": "Lucerne", "details": "Chapel Bridge and Mount Pilatus." },
+        { "day": 3, "title": "Interlaken", "details": "Scenic train and lakes." },
+        { "day": 4, "title": "Jungfraujoch", "details": "Top of Europe visit." },
+        { "day": 5, "title": "Zermatt", "details": "Matterhorn views." },
+        { "day": 6, "title": "Free Day", "details": "Shopping or optional activities." },
+        { "day": 7, "title": "Departure", "details": "Airport drop." }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Kerala Backwaters Retreat",
+      "destination": "Kerala",
+      "countryCode": "IN",
+      "price": 28000,
+      "durationDays": 5,
+      "rating": 4.5,
+      "featured": true,
+      "image": "https://picsum.photos/seed/kerala/800/500",
+      "description": "Houseboat stay, tea gardens and Ayurvedic spa in God's Own Country.",
+      "inclusions": ["Hotel", "Houseboat night", "Breakfast", "Sightseeing"],
+      "exclusions": ["Flights or train", "Personal expenses"],
+      "itinerary": [
+        { "day": 1, "title": "Cochin", "details": "Arrival and Fort Kochi tour." },
+        { "day": 2, "title": "Munnar", "details": "Tea gardens and waterfalls." },
+        { "day": 3, "title": "Thekkady", "details": "Spice plantation and wildlife." },
+        { "day": 4, "title": "Alleppey", "details": "Houseboat stay." },
+        { "day": 5, "title": "Departure", "details": "Drop at Cochin airport." }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Thailand Island Adventure",
+      "destination": "Thailand",
+      "countryCode": "TH",
+      "price": 54000,
+      "durationDays": 6,
+      "rating": 4.4,
+      "featured": false,
+      "image": "https://picsum.photos/seed/thailand/800/500",
+      "description": "Phuket and Krabi beaches with island tours and street food.",
+      "inclusions": ["Hotel", "Breakfast", "Island tours", "Airport transfers"],
+      "exclusions": ["Flights", "Lunch and dinner"],
+      "itinerary": [
+        { "day": 1, "title": "Phuket Arrival", "details": "Check-in and Patong beach." },
+        { "day": 2, "title": "Phi Phi Islands", "details": "Speedboat tour." },
+        { "day": 3, "title": "Phuket Town", "details": "Old town and local food." },
+        { "day": 4, "title": "Krabi", "details": "Transfer and Railay beach." },
+        { "day": 5, "title": "Four Islands Tour", "details": "Snorkeling day trip." },
+        { "day": 6, "title": "Departure", "details": "Airport drop." }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Admin User",
+      "email": "admin@travel.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "Demo Traveler",
+      "email": "user@travel.com",
+      "password": "user123",
+      "role": "user"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "userId": 2,
+      "packageId": 1,
+      "travelDate": "2027-02-10",
+      "travelers": 2,
+      "totalPrice": 170000,
+      "status": "Confirmed",
+      "createdAt": "2026-12-01"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "packageId": 1,
+      "userId": 2,
+      "userName": "Demo Traveler",
+      "rating": 5,
+      "comment": "Amazing trip, everything was well organized.",
+      "createdAt": "2026-11-20"
+    }
+  ]
+}
