@@ -11,7 +11,9 @@ import { catchError, forkJoin, of, switchMap, tap } from 'rxjs';
 import { DestinationService } from '@services/destination.service';
 import { PackageService } from '@services/package.service';
 import { Destination, TravelPackage } from '@shared/models';
+import { WeatherWidget } from '@shared/components/weather-widget/weather-widget';
 
+// imports: [..., MatProgressSpinnerModule, WeatherWidget],
 @Component({
   selector: 'app-destination-detail',
   imports: [
@@ -22,6 +24,7 @@ import { Destination, TravelPackage } from '@shared/models';
     MatChipsModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    WeatherWidget,
   ],
   templateUrl: './destination-detail.html',
   styleUrl: './destination-detail.scss',
