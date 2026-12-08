@@ -42,8 +42,7 @@
             <span>{{ d.bestSeason }}</span>
           </div>
         </div>
-        <!-- Weather widget goes here in TRV-10 -->
-      </aside>
+<app-weather-widget [latitude]="d.latitude" [longitude]="d.longitude" />      </aside>
     </div>
 
     <h2>Gallery</h2>
