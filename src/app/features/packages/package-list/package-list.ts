@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-package-list',
-  styleUrl: './package-list.scss',
+  imports: [],
   templateUrl: './package-list.html',
+  styleUrl: './package-list.scss',
 })
 export class PackageList {}
