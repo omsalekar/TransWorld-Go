@@ -1,1 +1,116 @@
-<p>package-list works!</p>
+<section class="page">
+  <header class="page-header">
+    <h1>Trip Packages</h1>
+    <p>Complete trips across India. We arrange your stay, food, travel and guide.</p>
+  </header>
+
+  <form class="filters" [formGroup]="filters">
+    <mat-form-field appearance="outline" class="search">
+      <mat-label>Search trips</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput formControlName="search" placeholder="Hampi, Banaras, forts..." />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Trip type</mat-label>
+      <mat-select formControlName="tripType">
+        <mat-option value="">All</mat-option>
+        @for (t of tripTypes; track t) {
+          <mat-option [value]="t">{{ t }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Destination</mat-label>
+      <mat-select formControlName="destinationId">
+        <mat-option [value]="null">All</mat-option>
+        @for (d of destinations(); track d.id) {
+          <mat-option [value]="d.id">{{ d.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Budget per person</mat-label>
+      <mat-select formControlName="budget">
+        <mat-option value="any">Any</mat-option>
+        <mat-option value="low">Under ₹20,000</mat-option>
+        <mat-option value="mid">₹20,000 to ₹30,000</mat-option>
+        <mat-option value="high">Above ₹30,000</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Duration</mat-label>
+      <mat-select formControlName="duration">
+        <mat-option value="any">Any</mat-option>
+        <mat-option value="short">Up to 4 days</mat-option>
+        <mat-option value="medium">5 to 6 days</mat-option>
+        <mat-option value="long">7 days or more</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Sort by</mat-label>
+      <mat-select formControlName="sort">
+        <mat-option value="default">Recommended</mat-option>
+        <mat-option value="priceAsc">Price: low to high</mat-option>
+        <mat-option value="priceDesc">Price: high to low</mat-option>
+        <mat-option value="rating">Rating</mat-option>
+        <mat-option value="duration">Duration</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-button type="button" (click)="clearFilters()">Clear</button>
+  </form>
+
+  @if (error()) {
+    <div class="state-box">
+      <mat-icon>error_outline</mat-icon>
+      <p>We couldn't load the trips.</p>
+      <button mat-flat-button (click)="retry()">Try again</button>
+    </div>
+  } @else if (loading()) {
+    <div class="state-box"><mat-spinner diameter="40" /></div>
+  } @else if (packages().length === 0) {
+    <div class="state-box">
+      <mat-icon>luggage</mat-icon>
+      <p>No trips match your filters.</p>
+      <button mat-stroked-button (click)="clearFilters()">Clear filters</button>
+      <a routerLink="/corporate">Or ask us to plan a custom trip</a>
+    </div>
+  } @else {
+    <p class="count">{{ packages().length }} trip{{ packages().length === 1 ? '' : 's' }} found</p>
+
+    <div class="grid">
+      @for (p of packages(); track p.id) {
+        <mat-card class="card">
+          <img mat-card-image [src]="p.image" [alt]="p.title" loading="lazy" />
+          <mat-card-header>
+            <mat-card-title>{{ p.title }}</mat-card-title>
+            <mat-card-subtitle>
+              {{ p.durationDays }} days · {{ p.groupSizeMin }} to {{ p.groupSizeMax }} travellers
+            </mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <div class="meta">
+              <span class="badge">{{ p.tripType }}</span>
+              <span class="rating"><mat-icon>star</mat-icon> {{ p.rating }}</span>
+            </div>
+            <p class="description">{{ p.description }}</p>
+            <p class="included"><mat-icon>check_circle</mat-icon> Stay, meals and travel included</p>
+            <p class="price">
+              {{ p.price | currency: 'INR' : 'symbol' : '1.0-0' }} <small>per person</small>
+            </p>
+          </mat-card-content>
+
+          <mat-card-actions>
+            <a mat-flat-button [routerLink]="['/packages', p.id]">View trip</a>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
+</section>
