@@ -1,1 +1,140 @@
-<p>package-detail works!</p>
+<section class="page">
+  <a mat-button routerLink="/packages"><mat-icon>arrow_back</mat-icon> All trips</a>
+
+  @if (loading()) {
+    <div class="state-box"><mat-spinner diameter="40" /></div>
+  } @else if (notFound() || !travelPackage()) {
+    <div class="state-box">
+      <mat-icon>luggage</mat-icon>
+      <p>We couldn't find this trip.</p>
+      <a mat-flat-button routerLink="/packages">Browse trips</a>
+    </div>
+  } @else {
+    @let p = travelPackage()!;
+
+    <div class="hero">
+      <img [src]="p.image" [alt]="p.title" />
+      <div class="hero-text">
+        <span class="badge">{{ p.tripType }}</span>
+        <h1>{{ p.title }}</h1>
+        <p><mat-icon>star</mat-icon> {{ p.rating }} · {{ p.durationDays }} days</p>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="main">
+        <p class="lead">{{ p.description }}</p>
+
+        <div class="facts">
+          <div class="fact">
+            <mat-icon>schedule</mat-icon>
+            <div><strong>Duration</strong><span>{{ p.durationDays }} days</span></div>
+          </div>
+          <div class="fact">
+            <mat-icon>groups</mat-icon>
+            <div>
+              <strong>Group size</strong>
+              <span>{{ p.groupSizeMin }} to {{ p.groupSizeMax }} travellers</span>
+            </div>
+          </div>
+          <div class="fact">
+            <mat-icon>place</mat-icon>
+            <div><strong>Pickup point</strong><span>{{ p.pickupPoint }}</span></div>
+          </div>
+          <div class="fact">
+            <mat-icon>hotel</mat-icon>
+            <div><strong>Stay</strong><span>{{ p.stay }}</span></div>
+          </div>
+          <div class="fact">
+            <mat-icon>directions_bus</mat-icon>
+            <div><strong>Transport</strong><span>{{ p.transport }}</span></div>
+          </div>
+          <div class="fact">
+            <mat-icon>tour</mat-icon>
+            <div>
+              <strong>Guide</strong>
+              <span>{{ p.guideIncluded ? 'Included' : 'Not included' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <h2>We take care of everything</h2>
+        <div class="care">
+          <div><mat-icon>hotel</mat-icon> Stay arranged</div>
+          <div><mat-icon>restaurant</mat-icon> Food planned</div>
+          <div><mat-icon>directions_bus</mat-icon> Local travel</div>
+          <div><mat-icon>tour</mat-icon> Local guide</div>
+          <div><mat-icon>support_agent</mat-icon> 24/7 trip coordinator</div>
+        </div>
+
+        <h2>Day-wise itinerary</h2>
+        <mat-accordion multi>
+          @for (day of p.itinerary; track day.day) {
+            <mat-expansion-panel [expanded]="$first">
+              <mat-expansion-panel-header>
+                <mat-panel-title>Day {{ day.day }}: {{ day.title }}</mat-panel-title>
+              </mat-expansion-panel-header>
+
+              <p>{{ day.details }}</p>
+              <ul class="day-meta">
+                <li>
+                  <mat-icon>restaurant</mat-icon>
+                  {{ day.meals.length ? day.meals.join(', ') : 'No meals on this day' }}
+                </li>
+                <li>
+                  <mat-icon>hotel</mat-icon>
+                  {{ day.stay === 'None' ? 'Trip ends' : day.stay }}
+                </li>
+              </ul>
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+
+        <div class="lists">
+          <div>
+            <h2>Included</h2>
+            <ul class="check">
+              @for (item of p.inclusions; track item) {
+                <li><mat-icon>check_circle</mat-icon> {{ item }}</li>
+              }
+            </ul>
+          </div>
+          <div>
+            <h2>Not included</h2>
+            <ul class="cross">
+              @for (item of p.exclusions; track item) {
+                <li><mat-icon>cancel</mat-icon> {{ item }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <h2>Places you'll visit</h2>
+        <div class="places">
+          @for (d of destinations(); track d.id) {
+            <a class="place" [routerLink]="['/destinations', d.id]">
+              <img [src]="d.image" [alt]="d.name" loading="lazy" />
+              <div>
+                <strong>{{ d.name }}</strong>
+                <span>{{ d.state }}</span>
+              </div>
+            </a>
+          }
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="price-card">
+          <div class="price">
+            {{ p.price | currency: 'INR' : 'symbol' : '1.0-0' }} <small>per person</small>
+          </div>
+          <p class="muted">Stay, meals, travel and guide included.</p>
+
+          <!-- The booking page is built in TRV-20, so this shows the 404 page until then -->
+          <a mat-flat-button class="full" [routerLink]="['/packages', p.id, 'book']">Book now</a>
+          <a mat-stroked-button class="full" routerLink="/contact">Ask a question</a>
+        </div>
+      </aside>
+    </div>
+  }
+</section>
