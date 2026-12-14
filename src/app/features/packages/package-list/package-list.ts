@@ -14,6 +14,9 @@ import { catchError, debounceTime, map, of, startWith, switchMap, tap } from 'rx
 import { DestinationService } from '@services/destination.service';
 import { PackageFilters, PackageService } from '@services/package.service';
 import { Destination, TravelPackage, TripType } from '@shared/models';
+import { WishlistButton } from '@shared/components/wishlist-button/wishlist-button';
+
+// imports: [..., WishlistButton],
 
 interface Range {
   min?: number;
@@ -55,6 +58,7 @@ const SORTS: Record<string, Pick<PackageFilters, 'sortBy' | 'sortOrder'>> = {
     MatInputModule,
     MatProgressSpinnerModule,
     MatSelectModule,
+    WishlistButton,
   ],
   templateUrl: './package-list.html',
   styleUrl: './package-list.scss',

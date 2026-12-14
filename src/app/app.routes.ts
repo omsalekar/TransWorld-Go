@@ -66,4 +66,9 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./shared/components/not-found/not-found').then((m) => m.NotFound),
   },
+  {
+  path: 'wishlist',
+  title: 'My Wishlist',
+  loadComponent: () => import('./features/account/wishlist/wishlist').then((m) => m.Wishlist),
+},
 ];

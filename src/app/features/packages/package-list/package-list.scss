@@ -122,7 +122,11 @@
     color: #64748b;
   }
 }
-
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 .state-box {
   display: flex;
   flex-direction: column;

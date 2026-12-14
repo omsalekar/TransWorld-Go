@@ -18,6 +18,14 @@
         {{ link.label }}
       </a>
     }
+    <a mat-button routerLink="/wishlist" routerLinkActive="active" (click)="closeMenu()" aria-label="Wishlist">
+  <mat-icon
+    [matBadge]="wishlist.count()"
+    [matBadgeHidden]="wishlist.count() === 0"
+    matBadgeSize="small"
+    aria-hidden="false"
+  >favorite</mat-icon>
+</a>
     <a mat-flat-button routerLink="/login" (click)="closeMenu()">Login</a>
   </nav>
 

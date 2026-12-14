@@ -10,6 +10,9 @@ import { catchError, forkJoin, of, switchMap, tap } from 'rxjs';
 import { DestinationService } from '@services/destination.service';
 import { PackageService } from '@services/package.service';
 import { Destination, TravelPackage } from '@shared/models';
+import { WishlistButton } from '@shared/components/wishlist-button/wishlist-button';
+
+// imports: [..., WishlistButton],
 
 @Component({
   selector: 'app-package-detail',
@@ -20,6 +23,7 @@ import { Destination, TravelPackage } from '@shared/models';
     MatExpansionModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    WishlistButton,
   ],
   templateUrl: './package-detail.html',
   styleUrl: './package-detail.scss',

@@ -106,9 +106,10 @@
             </p>
           </mat-card-content>
 
-          <mat-card-actions>
-            <a mat-flat-button [routerLink]="['/packages', p.id]">View trip</a>
-          </mat-card-actions>
+          <mat-card-actions class="actions">
+  <a mat-flat-button [routerLink]="['/packages', p.id]">View trip</a>
+  <app-wishlist-button [packageId]="p.id" />
+</mat-card-actions>
         </mat-card>
       }
     </div>

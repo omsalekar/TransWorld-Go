@@ -133,6 +133,12 @@
           <!-- The booking page is built in TRV-20, so this shows the 404 page until then -->
           <a mat-flat-button class="full" [routerLink]="['/packages', p.id, 'book']">Book now</a>
           <a mat-stroked-button class="full" routerLink="/contact">Ask a question</a>
+
+        
+<div class="save-row">
+  <app-wishlist-button [packageId]="p.id" />
+  <span class="muted">Save this trip</span>
+</div>
         </div>
       </aside>
     </div>
