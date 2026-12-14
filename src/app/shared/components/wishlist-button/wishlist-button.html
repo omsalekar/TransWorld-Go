@@ -1,0 +1,10 @@
+<button
+  mat-icon-button
+  type="button"
+  [class.saved]="wishlist.has(packageId())"
+  [attr.aria-label]="wishlist.has(packageId()) ? 'Remove from wishlist' : 'Add to wishlist'"
+  [attr.aria-pressed]="wishlist.has(packageId())"
+  (click)="toggle()"
+>
+  <mat-icon>{{ wishlist.has(packageId()) ? 'favorite' : 'favorite_border' }}</mat-icon>
+</button>

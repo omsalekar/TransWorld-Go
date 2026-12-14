@@ -1,12 +1,14 @@
+export type DestinationCategory = 'Fort' | 'Temple' | 'Heritage' | 'Spiritual' | 'Nature';
+
 export interface Destination {
-  code: string;          // cca2, e.g. "MV"
+  id: number;
   name: string;
-  officialName: string;
-  region: string;
-  subregion: string;
-  capital: string;
-  flag: string;          // flag image URL
-  population: number;
-  latitude: number;
+  state: string;
+  category: DestinationCategory;
+  latitude: number;       // used for the weather widget
   longitude: number;
+  bestSeason: string;
+  image: string;
+  description: string;
+  highlights: string[];
 }

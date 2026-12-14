@@ -1,0 +1,36 @@
+<div class="weather">
+  <h3>Weather now</h3>
+
+  @if (loading()) {
+    <div class="center"><mat-spinner diameter="28" /></div>
+  } @else if (failed() || !forecast()) {
+    <p class="muted">Weather is not available right now.</p>
+  } @else {
+    @let f = forecast()!;
+    @let now = describe(f.current.code);
+
+    <div class="current">
+      <span class="icon" aria-hidden="true">{{ now.icon }}</span>
+      <div>
+        <div class="temp">{{ f.current.temperature }}°C</div>
+        <div class="muted">{{ now.label }} · feels like {{ f.current.feelsLike }}°C</div>
+      </div>
+    </div>
+
+    <div class="stats muted">
+      <span>Humidity {{ f.current.humidity }}%</span>
+      <span>Wind {{ f.current.windSpeed }} km/h</span>
+    </div>
+
+    <ul class="days">
+      @for (d of f.daily; track d.date) {
+        <li>
+          <span class="day">{{ d.date | date: 'EEE' }}</span>
+          <span class="icon" [attr.title]="describe(d.code).label">{{ describe(d.code).icon }}</span>
+          <span class="range">{{ d.maxTemp }}° / {{ d.minTemp }}°</span>
+          <span class="rain muted">{{ d.rainChance }}%</span>
+        </li>
+      }
+    </ul>
+  }
+</div>
